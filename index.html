@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math Rocket 🚀 - Multiplication Challenge</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root {
+    --bg: #10152b;
+    --card: #1c2443;
+    --purple: #9175ff;
+    --green: #35d69a;
+    --yellow: #ffd166;
+    --red: #ff647c;
+    --text: #ffffff;
+    --muted: #a6b0d0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 10% 10%, #29265a 0, transparent 35%),
+        radial-gradient(circle at 90% 90%, #173d56 0, transparent 35%),
+        var(--bg);
+    font-family: 'Nunito', sans-serif;
+    color: var(--text);
+    padding: 25px 15px;
+}
+
+button, input {
+    font-family: inherit;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    gap: 12px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+}
+
+.logo span {
+    color: var(--yellow);
+}
+
+.level {
+    background: #2c3558;
+    padding: 9px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    color: var(--yellow);
+    font-weight: 800;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 6vw, 43px);
+    font-weight: 900;
+    margin-bottom: 5px;
+}
+
+.hero h1 span {
+    color: var(--yellow);
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.stat {
+    background: var(--card);
+    border: 1px solid #303b60;
+    padding: 15px 8px;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.stat .number {
+    font-size: 25px;
+    font-weight: 900;
+    color: var(--yellow);
+}
+
+.stat p {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.game-card {
+    background: linear-gradient(145deg, #232d50, #1a2140);
+    border: 1px solid #39466d;
+    border-radius: 25px;
+    padding: 25px;
+    box-shadow: 0 20px 60px #0004;
+    text-align: center;
+}
+
+.setup {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    align-items: end;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.field {
+    text-align: left;
+}
+
+.field label {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.field input {
+    width: 100px;
+    background: #101832;
+    border: 1px solid #47547c;
+    color: white;
+    padding: 11px;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: 800;
+    outline: none;
+}
+
+.start-btn {
+    background: var(--purple);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 900;
+    cursor: pointer;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.start-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.15);
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 9px;
+}
+
+.progress-track {
+    height: 8px;
+    background: #101832;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--green), var(--yellow));
+    transition: width .1s linear;
+    border-radius: 20px;
+}
+
+.question-label {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.question {
+    font-size: clamp(43px, 10vw, 70px);
+    font-weight: 900;
+    margin-bottom: 20px;
+    letter-spacing: -2px;
+}
+
+.question span {
+    color: var(--yellow);
+}
+
+.answer-box {
+    max-width: 290px;
+    margin: auto;
+}
+
+.answer-box input {
+    width: 100%;
+    text-align: center;
+    font-size: 35px;
+    font-weight: 900;
+    color: white;
+    background: #111a35;
+    border: 2px solid #52618c;
+    outline: none;
+    padding: 14px;
+    border-radius: 17px;
+    transition: .2s;
+}
+
+.answer-box input:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 20px #9175ff40;
+}
+
+.answer-box input:disabled {
+    opacity: .6;
+}
+
+.answer-box input::placeholder {
+    color: #647096;
+}
+
+.hint {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+.feedback {
+    min-height: 35px;
+    margin-top: 18px;
+    font-size: 17px;
+    font-weight: 900;
+}
+
+.feedback.success {
+    color: var(--green);
+}
+
+.feedback.error {
+    color: var(--red);
+}
+
+.feedback.slow {
+    color: var(--yellow);
+}
+
+.bottom-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.mini-card {
+    background: var(--card);
+    border: 1px solid #303b60;
+    border-radius: 16px;
+    padding: 17px;
+}
+
+.mini-card p {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 800;
+}
+
+.mini-card h2 {
+    font-size: 23px;
+    margin-top: 5px;
+    color: var(--yellow);
+}
+
+.history-section {
+    margin-top: 25px;
+    background: var(--card);
+    border: 1px solid #303b60;
+    padding: 22px;
+    border-radius: 20px;
+}
+
+.history-section h2 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #303b60;
+    font-size: 13px;
+}
+
+.history-item:last-child {
+    border: none;
+}
+
+.history-item span:last-child {
+    color: var(--green);
+    font-weight: 900;
+    text-align: right;
+}
+
+.empty {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.hidden {
+    display: none;
+}
+
+@keyframes pop {
+    0% { transform: scale(.8); }
+    70% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+.pop {
+    animation: pop .25s ease;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+}
+
+.shake {
+    animation: shake .2s ease;
+}
+
+@media(max-width: 550px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .game-card {
+        padding: 20px 14px;
+    }
+
+    .setup {
+        align-items: center;
+    }
+
+    .field input {
+        width: 90px;
+    }
+
+    header {
+        align-items: flex-start;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <div class="logo">🚀 Math<span>Rocket</span></div>
+    <div class="level">⭐ MATH CHAMPION</div>
+</header>
+
+<section class="hero">
+    <h1>Ready to <span>Blast Off?</span> 🚀</h1>
+    <p>Think fast. Answer smart. Become a multiplication master!</p>
+</section>
+
+<section class="stats">
+
+    <div class="stat">
+        <div class="number" id="score">0</div>
+        <p>YOUR SCORE</p>
+    </div>
+
+    <div class="stat">
+        <div class="number" id="streak">0 🔥</div>
+        <p>STREAK</p>
+    </div>
+
+    <div class="stat">
+        <div class="number" id="best">0</div>
+        <p>ALL-TIME BEST</p>
+    </div>
+
+    <div class="stat">
+        <div class="number" id="dailyBest">0</div>
+        <p>TODAY'S BEST</p>
+    </div>
+
+</section>
+
+<main class="game-card">
+
+    <div class="setup">
+
+        <div class="field">
+            <label>START TABLE</label>
+            <input type="number" id="minRange" value="12" min="1">
+        </div>
+
+        <div class="field">
+            <label>END TABLE</label>
+            <input type="number" id="maxRange" value="25" min="1">
+        </div>
+
+        <button class="start-btn" id="startBtn">
+            START GAME 🚀
+        </button>
+
+    </div>
+
+    <div class="progress-info">
+        <span>⚡ SPEED CHALLENGE</span>
+        <span id="timerText">4.0 seconds</span>
+    </div>
+
+    <div class="progress-track">
+        <div class="progress-fill" id="timerBar"></div>
+    </div>
+
+    <div class="question-label">SOLVE THIS MULTIPLICATION</div>
+
+    <div class="question" id="question">
+        <span>?</span> × <span>?</span> = ?
+    </div>
+
+    <div class="answer-box">
+        <input
+            type="number"
+            id="answer"
+            placeholder="?"
+            autocomplete="off"
+            disabled
+        >
+        <p class="hint">⌨️ Type the answer. No submit button needed!</p>
+    </div>
+
+    <div class="feedback" id="feedback">
+        Press START GAME to begin! 🎮
+    </div>
+
+</main>
+
+<section class="bottom-stats">
+
+    <div class="mini-card">
+        <p>🧠 QUESTIONS ANSWERED</p>
+        <h2 id="total">0</h2>
+    </div>
+
+    <div class="mini-card">
+        <p>🎯 ACCURACY</p>
+        <h2 id="accuracy">0%</h2>
+    </div>
+
+</section>
+
+<section class="history-section">
+
+    <h2>🏆 Your Gaming History</h2>
+
+    <div id="history">
+        <p class="empty">Your scores will appear here!</p>
+    </div>
+
+</section>
+
+</div>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+const STORAGE_KEY = "mathRocketData_v1";
+
+const TIME_LIMIT = 5000;
+
+let minTable = 12;
+let maxTable = 25;
+
+let score = 0;
+let streak = 0;
+let correctCount = 0;
+let wrongCount = 0;
+
+let firstNumber = 0;
+let secondNumber = 0;
+let correctAnswer = 0;
+
+let questionStart = 0;
+let timerInterval = null;
+let questionLocked = false;
+let gameStarted = false;
+
+let session = null;
+let history = [];
+
+const loadData = () => {
+    try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+
+        history = Array.isArray(saved.history) ? saved.history : [];
+
+        return saved;
+    } catch {
+        history = [];
+        return {};
+    }
+};
+
+let savedData = loadData();
+
+const saveData = () => {
+    const data = {
+        history,
+        best: Math.max(0, ...history.map(item => item.score || 0))
+    };
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+};
+
+const getToday = () => {
+    const d = new Date();
+
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+};
+
+const getTime = () => new Date().toLocaleString();
+
+const random = (min, max) =>
+    Math.floor(Math.random() * (max - min + 1)) + min;
+
+const bestScore = () =>
+    Math.max(0, ...history.map(h => h.score || 0));
+
+const todayBest = () =>
+    Math.max(
+        0,
+        ...history
+            .filter(h => h.day === getToday())
+            .map(h => h.score || 0)
+    );
+
+const updateStats = () => {
+
+    $("score").textContent = score;
+    $("streak").textContent = streak + " 🔥";
+
+    $("best").textContent = Math.max(bestScore(), score);
+
+    $("dailyBest").textContent = Math.max(todayBest(), score);
+
+    $("total").textContent = correctCount + wrongCount;
+
+    const total = correctCount + wrongCount;
+
+    $("accuracy").textContent =
+        total ? Math.round(correctCount / total * 100) + "%" : "0%";
+};
+
+const playSound = type => {
+
+    try {
+        const audio = new AudioContext();
+
+        const oscillator = audio.createOscillator();
+        const gain = audio.createGain();
+
+        oscillator.connect(gain);
+        gain.connect(audio.destination);
+
+        oscillator.frequency.value =
+            type === "success" ? 700 : 200;
+
+        gain.gain.value = 0.08;
+
+        oscillator.start();
+
+        oscillator.frequency.exponentialRampToValueAtTime(
+            type === "success" ? 1100 : 100,
+            audio.currentTime + 0.15
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.001,
+            audio.currentTime + 0.2
+        );
+
+        oscillator.stop(audio.currentTime + 0.2);
+
+        setTimeout(() => audio.close(), 300);
+
+    } catch {}
+};
+
+const showFeedback = (message, type) => {
+
+    const feedback = $("feedback");
+
+    feedback.textContent = message;
+    feedback.className = "feedback " + type;
+
+};
+
+const saveSession = () => {
+
+    if (!session) return;
+
+    session.endTime = new Date().toISOString();
+
+    history.unshift(session);
+
+    // Keep the most recent 500 sessions.
+    history = history.slice(0, 500);
+
+    saveData();
+
+    renderHistory();
+
+    session = null;
+};
+
+const renderHistory = () => {
+
+    const container = $("history");
+
+    if (!history.length) {
+        container.innerHTML =
+            '<p class="empty">Your scores will appear here!</p>';
+        return;
+    }
+
+    container.innerHTML = history.slice(0, 10).map(item => `
+
+        <div class="history-item">
+            <span>
+                🗓️ ${escapeHTML(item.day)}
+                <br>
+                <small>${escapeHTML(item.time)}</small>
+            </span>
+
+            <span>
+                ⭐ ${item.score} points
+                <br>
+                <small>${item.correct} correct / ${item.attempts} answered</small>
+            </span>
+        </div>
+
+    `).join("");
+
+};
+
+const escapeHTML = value =>
+    String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+
+const startGame = () => {
+
+    const min = Number($("minRange").value);
+    const max = Number($("maxRange").value);
+
+    if (
+        !Number.isInteger(min) ||
+        !Number.isInteger(max) ||
+        min < 1 ||
+        max < min ||
+        max > 100
+    ) {
+        alert("Please enter a valid range between 1 and 100.");
+        return;
+    }
+
+    clearInterval(timerInterval);
+
+    saveSession();
+
+    minTable = min;
+    maxTable = max;
+
+    score = 0;
+    streak = 0;
+    correctCount = 0;
+    wrongCount = 0;
+
+    gameStarted = true;
+
+    session = {
+        day: getToday(),
+        time: getTime(),
+        score: 0,
+        correct: 0,
+        attempts: 0,
+        range: `${minTable}-${maxTable}`
+    };
+
+    $("answer").disabled = false;
+
+    updateStats();
+
+    nextQuestion();
+
+};
+
+const nextQuestion = () => {
+
+    if (!gameStarted) return;
+
+    clearInterval(timerInterval);
+
+    questionLocked = false;
+
+    firstNumber = random(minTable, maxTable);
+    secondNumber = random(1, 10);
+
+    correctAnswer = firstNumber * secondNumber;
+
+    $("question").innerHTML =
+        `<span>${firstNumber}</span> × <span>${secondNumber}</span> = ?`;
+
+    const input = $("answer");
+
+    input.disabled = false;
+    input.value = "";
+
+    input.focus();
+
+    $("feedback").textContent = "You got this! 💪";
+    $("feedback").className = "feedback";
+
+    $("timerBar").style.width = "100%";
+    $("timerText").textContent = "5.0 seconds";
+
+    questionStart = performance.now();
+
+    timerInterval = setInterval(updateTimer, 50);
+
+};
+
+const updateTimer = () => {
+
+    if (questionLocked) return;
+
+    const elapsed = performance.now() - questionStart;
+
+    const remaining = Math.max(0, TIME_LIMIT - elapsed);
+
+    const percentage = remaining / TIME_LIMIT * 100;
+
+    $("timerBar").style.width = percentage + "%";
+
+    $("timerText").textContent =
+        (remaining / 1000).toFixed(1) + " seconds";
+
+    if (remaining <= 0) {
+
+        $("timerText").textContent = "TIME UP! ⏰";
+
+        $("timerBar").style.width = "0%";
+
+        showFeedback(
+            "⏰ Time's up! You can still answer. No points this time!",
+            "slow"
+        );
+
+    }
+
+};
+
+const checkAnswer = () => {
+
+    if (!gameStarted || questionLocked) return;
+
+    const value = $("answer").value;
+
+    if (value === "" || !/^\d+$/.test(value)) return;
+
+    if (Number(value) !== correctAnswer) {
+
+        playSound("wrong");
+
+        streak = 0;
+        wrongCount++;
+
+        if (session) session.attempts++;
+
+        updateStats();
+
+        $("answer").classList.remove("shake");
+
+        void $("answer").offsetWidth;
+
+        $("answer").classList.add("shake");
+
+        showFeedback("❌ Not quite! Try again!", "error");
+
+        return;
+    }
+
+    // Correct answer!
+
+    questionLocked = true;
+
+    clearInterval(timerInterval);
+
+    const elapsed = performance.now() - questionStart;
+
+    const fast = elapsed <= TIME_LIMIT;
+
+    correctCount++;
+
+    if (fast) {
+
+        score++;
+        streak++;
+
+        showFeedback("🎉 CORRECT! +1 POINT! Amazing!", "success");
+
+    } else {
+
+        streak = 0;
+
+        showFeedback("✅ Correct! But time was up. +0 points.", "slow");
+
+    }
+
+    if (session) {
+
+        session.score = score;
+        session.correct = correctCount;
+        session.attempts++;
+
+    }
+
+    $("answer").disabled = true;
+
+    updateStats();
+
+    playSound("success");
+
+    $("question").classList.remove("pop");
+
+    void $("question").offsetWidth;
+
+    $("question").classList.add("pop");
+
+    // Save progress immediately.
+    if (session) {
+        session.lastActivity = new Date().toISOString();
+    }
+
+    saveCurrentProgress();
+
+    setTimeout(() => {
+        if (gameStarted) nextQuestion();
+    }, 650);
+
+};
+
+const saveCurrentProgress = () => {
+
+    if (!session) return;
+
+    // Save the active session as well, so scores survive refreshes.
+    const active = {
+        ...session,
+        active: true
+    };
+
+    const completed = history.filter(h => !h.active);
+
+    localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({
+            history: [active, ...completed].slice(0, 500),
+            best: bestScore()
+        })
+    );
+
+};
+
+$("answer").addEventListener("input", checkAnswer);
+
+$("startBtn").addEventListener("click", startGame);
+
+// Restore history and previous session scores.
+
+const restoreGame = () => {
+
+    savedData = loadData();
+
+    const activeSession = history.find(h => h.active);
+
+    history = history.filter(h => !h.active);
+
+    if (activeSession) {
+
+        // Restore the previous session's earned points.
+        score = activeSession.score || 0;
+        correctCount = activeSession.correct || 0;
+        streak = 0;
+
+        showFeedback(
+            "Previous score recovered! Start a new game when ready.",
+            "success"
+        );
+
+    }
+
+    updateStats();
+    renderHistory();
+
+};
+
+restoreGame();
+
+</script>
+
+</body>
+</html>
